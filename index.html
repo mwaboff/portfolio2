@@ -37,6 +37,7 @@
             --green: #a6c99f;
             --blue: #90cacd;
             --rose: #e6a3a7;
+            --clay: #d97757;
 
             --font-style: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
             --global-width: 960px;
@@ -464,6 +465,56 @@
             font-weight: 700;
         }
 
+        /* "Built with Claude" rubber stamp, tilted over a card's top-right corner */
+        .card--stamped {
+            position: relative;
+        }
+
+        .stamp {
+            position: absolute;
+            top: -16px;
+            right: -14px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 10px 5px 7px;
+            background: var(--card-color);
+            border: 2px solid var(--clay);
+            outline: 1px solid var(--ink-color);
+            box-shadow: 3px 3px 0 var(--ink-color), inset 0 0 0 2px var(--card-color), inset 0 0 0 3px var(--clay);
+            color: var(--clay);
+            font-size: 0.625rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            line-height: 1.15;
+            text-transform: uppercase;
+            transform: rotate(9deg);
+            transition: transform var(--transition-duration);
+            pointer-events: none;
+        }
+
+        .stamp strong {
+            display: block;
+            font-size: 0.9375rem;
+            letter-spacing: 0.06em;
+        }
+
+        .stamp__mark {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+        }
+
+        .card--stamped:hover .stamp {
+            transform: rotate(4deg) scale(1.04);
+        }
+
+        @media screen and (max-width: 640px) {
+            .stamp {
+                right: -6px;
+            }
+        }
+
         /* Education */
         .school {
             display: flex;
@@ -713,8 +764,12 @@
     <section id="projects">
         <h2 class="section-title">Selected projects</h2>
         <div class="card-grid card-grid--projects">
-            <article class="card accent-amber">
+            <article class="card card--stamped accent-amber">
                 <h3 class="card__bar">Oh Sheet</h3>
+                <span class="stamp" aria-hidden="true">
+                    <svg class="stamp__mark" viewBox="0 0 24 24"><path d="M12 1l1.6 7.2L19.8 4.2 15.8 10.4 23 12l-7.2 1.6 4 6.2-6.2-4L12 23l-1.6-7.2-6.2 4 4-6.2L1 12l7.2-1.6-4-6.2 6.2 4z"/></svg>
+                    <span>Built with<strong>Claude</strong></span>
+                </span>
                 <div class="card__body">
                     <p class="card__title">A companion app for the Daggerheart tabletop RPG.</p>
                     <ul class="experience-list">
@@ -740,8 +795,12 @@
                 </div>
             </article>
 
-            <article class="card accent-green">
+            <article class="card card--stamped accent-green">
                 <h3 class="card__bar">Slabyrinth</h3>
+                <span class="stamp" aria-hidden="true">
+                    <svg class="stamp__mark" viewBox="0 0 24 24"><path d="M12 1l1.6 7.2L19.8 4.2 15.8 10.4 23 12l-7.2 1.6 4 6.2-6.2-4L12 23l-1.6-7.2-6.2 4 4-6.2L1 12l7.2-1.6-4-6.2 6.2 4z"/></svg>
+                    <span>Built with<strong>Claude</strong></span>
+                </span>
                 <div class="card__body">
                     <p class="card__title">An AI dungeon designer for TaleSpire.</p>
                     <ul class="experience-list">
