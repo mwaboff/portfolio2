@@ -471,6 +471,7 @@
         }
 
         .stamp {
+            --stamp-ink: color-mix(in srgb, var(--clay) 85%, var(--card-color));
             position: absolute;
             top: -16px;
             right: -14px;
@@ -479,10 +480,10 @@
             gap: 7px;
             padding: 5px 10px 5px 7px;
             background: var(--card-color);
-            border: 2px solid var(--clay);
+            border: 2px solid var(--stamp-ink);
             outline: 1px solid var(--ink-color);
-            box-shadow: 3px 3px 0 var(--ink-color), inset 0 0 0 2px var(--card-color), inset 0 0 0 3px var(--clay);
-            color: var(--clay);
+            box-shadow: 3px 3px 0 var(--ink-color), inset 0 0 0 2px var(--card-color), inset 0 0 0 3px var(--stamp-ink);
+            color: var(--stamp-ink);
             font-size: 0.625rem;
             font-weight: 800;
             letter-spacing: 0.12em;
@@ -491,6 +492,21 @@
             transform: rotate(9deg);
             transition: transform var(--transition-duration);
             pointer-events: none;
+        }
+
+        /* Dry-ink speckle: blotches of the card colour laid over the stamp's ink.
+           The colour inside the SVG is --card-color (a data URI can't read CSS variables). */
+        .stamp::after {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            background:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='80'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.22 .4' numOctaves='3' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 .161 0 0 0 0 .149 0 0 0 0 .133 12 0 0 0 -6.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+                linear-gradient(105deg, transparent 35%, rgb(41 38 34 / 0.45));
+        }
+
+        .card--stamped + .card--stamped .stamp::after {
+            background-position: 70px 30px, 0 0; /* so the two stamps don't wear identically */
         }
 
         .stamp strong {
